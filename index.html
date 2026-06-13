@@ -3,34 +3,52 @@
 <head>
 <meta charset="UTF-8"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Black+Han+Sans&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('legofocus-theme')||'night')}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
+:root,[data-theme="night"]{
   --pink:#FF2D78;--pink-dark:#C4005A;
   --green:#39FF14;--green-dark:#1DB800;
   --gold:#FFD700;
   --black:#0D0D0D;--surface:#1A1A1A;--surface2:#242424;--surface3:#2E2E2E;
   --text:#F5F5F0;--text-muted:#888;
+  --border:#333;--border-strong:#2a2a2a;--ring-bg:#333;
+  --progress-bg:#222;--lego-empty:#2a2a2a;--lego-empty-border:#3a3a3a;
+  --overlay-bg:rgba(0,0,0,.85);--btn-border:#444;--btn-border-hover:#666;
+  --mascot-shadow:rgba(255,45,120,0.5);--btn-go-text:#0D0D0D;
+}
+[data-theme="day"]{
+  --pink:#FF2D78;--pink-dark:#C4005A;
+  --green:#1B9E00;--green-dark:#158000;
+  --gold:#C9A800;
+  --black:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE8;--surface3:#E5E2DC;
+  --text:#1A1A1A;--text-muted:#666;
+  --border:#E0DDD8;--border-strong:#D5D2CC;--ring-bg:#E8E5E0;
+  --progress-bg:#EBE8E3;--lego-empty:#EBE8E3;--lego-empty-border:#D0CCC4;
+  --overlay-bg:rgba(26,26,26,.55);--btn-border:#CCC;--btn-border-hover:#999;
+  --mascot-shadow:rgba(255,45,120,0.25);--btn-go-text:#fff;
 }
 body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
 .app{max-width:420px;margin:0 auto;padding:0 16px 32px}
-.header{text-align:center;padding:16px 0 4px}
+.header{position:relative;text-align:center;padding:16px 0 4px}
+.theme-toggle{position:absolute;top:12px;right:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;padding:0}
+.theme-toggle:hover{border-color:var(--btn-border-hover);transform:scale(1.08)}
 .header .tagline{font-size:10px;letter-spacing:3px;color:var(--pink);text-transform:uppercase;margin-bottom:2px}
 .header h1{font-size:24px;font-weight:700;font-family:'Black Han Sans',sans-serif;color:var(--text);letter-spacing:1px}
 .header h1 span{color:var(--green)}
 .mascot-section{position:relative;display:flex;justify-content:center;align-items:flex-end;height:190px;margin:4px 0 8px}
-.mascot-img{height:185px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 20px rgba(255,45,120,0.5));animation:float 3s ease-in-out infinite}
+.mascot-img{height:185px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 20px var(--mascot-shadow));animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .bubble{position:absolute;top:8px;right:10px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:7px 12px;border-radius:18px 18px 18px 4px;max-width:150px;text-align:center;line-height:1.3;z-index:2}
 .bubble::after{content:'';position:absolute;bottom:-8px;left:12px;border:8px solid transparent;border-top-color:var(--pink);border-bottom:0;border-left:0}
 .tabs{display:flex;gap:5px;background:var(--surface);border-radius:12px;padding:4px;margin-bottom:10px}
 .tab{flex:1;padding:7px 0;border:none;background:transparent;color:var(--text-muted);font-size:11px;font-weight:700;border-radius:9px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;letter-spacing:.5px;text-transform:uppercase}
 .tab.active{background:var(--pink);color:#fff}
-.timer-card{background:var(--surface);border-radius:20px;padding:20px 16px 18px;border:1px solid #333;text-align:center;margin-bottom:10px}
+.timer-card{background:var(--surface);border-radius:20px;padding:20px 16px 18px;border:1px solid var(--border);text-align:center;margin-bottom:10px}
 .session-label{font-size:10px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px}
 .timer-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
 .timer-ring svg{transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:#333;stroke-width:6}
+.ring-bg{fill:none;stroke:var(--ring-bg);stroke-width:6}
 .ring-fg{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .3s}
 .timer-num{position:absolute;font-family:'Space Mono',monospace;font-size:38px;font-weight:700;letter-spacing:-1px;color:var(--text)}
 .timer-sub{font-size:10px;color:var(--text-muted);margin-top:-10px;margin-bottom:14px;letter-spacing:1px}
@@ -39,15 +57,15 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
 .btn-main{background:var(--pink);color:#fff;font-size:14px;padding:12px 36px}
 .btn-main:hover{background:var(--pink-dark);transform:scale(1.03)}
 .btn-main.paused{background:var(--surface2);color:var(--pink);border:2px solid var(--pink)}
-.btn-sm{background:var(--surface2);color:var(--text-muted);padding:12px 16px;font-size:12px;border:1px solid #444}
-.btn-sm:hover{color:var(--text);border-color:#666}
+.btn-sm{background:var(--surface2);color:var(--text-muted);padding:12px 16px;font-size:12px;border:1px solid var(--btn-border)}
+.btn-sm:hover{color:var(--text);border-color:var(--btn-border-hover)}
 .stats-row{display:flex;gap:8px;margin-bottom:10px}
-.stat{flex:1;background:var(--surface);border-radius:12px;padding:10px;border:1px solid #2a2a2a;text-align:center}
+.stat{flex:1;background:var(--surface);border-radius:12px;padding:10px;border:1px solid var(--border-strong);text-align:center}
 .stat-num{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--pink)}
 .stat-num.green{color:var(--green)}
 .stat-num.gold{color:var(--gold)}
 .stat-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
-.build-card{background:var(--surface);border-radius:16px;padding:14px;border:1px solid #2a2a2a;margin-bottom:10px}
+.build-card{background:var(--surface);border-radius:16px;padding:14px;border:1px solid var(--border-strong);margin-bottom:10px}
 .build-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .build-target{font-size:11px;color:var(--text-muted);text-align:right}
 .build-target strong{color:var(--gold);display:block;font-size:12px}
@@ -57,18 +75,18 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
 .lego-grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 .lego-b{width:30px;height:20px;border-radius:3px;position:relative}
 .lego-b::before{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:13px;height:5px;border-radius:3px 3px 0 0;background:inherit;filter:brightness(1.2)}
-.lego-b.empty{background:#2a2a2a;border:1px dashed #3a3a3a}
-.lego-b.empty::before{background:#2a2a2a}
+.lego-b.empty{background:var(--lego-empty);border:1px dashed var(--lego-empty-border)}
+.lego-b.empty::before{background:var(--lego-empty)}
 .lego-b.earned{animation:popIn .3s cubic-bezier(.17,.67,.39,1.4)}
 @keyframes popIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
-.progress-wrap{background:#222;border-radius:6px;height:7px;overflow:hidden}
+.progress-wrap{background:var(--progress-bg);border-radius:6px;height:7px;overflow:hidden}
 .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--pink),var(--green));transition:width .5s ease}
-.record-card{background:var(--surface);border-radius:16px;padding:14px;border:1px solid #2a2a2a;margin-bottom:10px}
+.record-card{background:var(--surface);border-radius:16px;padding:14px;border:1px solid var(--border-strong);margin-bottom:10px}
 .record-row{display:flex;align-items:center;gap:12px}
 .record-info h3{font-size:13px;font-weight:700;margin-bottom:3px}
 .record-info p{font-size:11px;color:var(--text-muted);line-height:1.4}
 .blocks-badge{display:inline-block;margin-top:5px;background:var(--surface3);border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--gold);font-family:'Space Mono',monospace}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .3s}
+.overlay{position:fixed;inset:0;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .3s}
 .overlay-box{background:var(--surface);border-radius:24px;padding:28px 24px;text-align:center;border:2px solid var(--green);max-width:290px;width:90%;animation:slideUp .4s cubic-bezier(.17,.67,.39,1.4)}
 .overlay-emoji{font-size:48px;display:block;margin-bottom:10px}
 .overlay-title{font-family:'Black Han Sans',sans-serif;font-size:24px;color:var(--green);margin-bottom:6px}
@@ -76,8 +94,18 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
 .overlay-btns{display:flex;gap:8px;justify-content:center}
-.btn-close{background:var(--surface2);color:var(--text-muted);padding:9px 20px;font-size:13px;border:1px solid #444;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600}
-.btn-go{background:var(--green);color:var(--black);padding:9px 20px;font-size:13px;border:none;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700}
+.btn-close{background:var(--surface2);color:var(--text-muted);padding:9px 20px;font-size:13px;border:1px solid var(--btn-border);border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600}
+.btn-go{background:var(--green);color:var(--btn-go-text);padding:9px 20px;font-size:13px;border:none;border-radius:50px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700}
+.record-svg .rs-body{fill:var(--surface);stroke:var(--border)}
+.record-svg .rs-top{fill:var(--surface2);stroke:var(--btn-border)}
+.record-svg .rs-disc{fill:var(--surface3);stroke:var(--border)}
+.record-svg .rs-groove{stroke:var(--border-strong)}
+.record-svg .rs-spindle{fill:var(--pink)}
+.record-svg .rs-hole{fill:var(--black)}
+.record-svg .rs-arm{stroke:var(--text-muted)}
+.record-svg .rs-knob{fill:var(--text-muted)}
+.record-svg .rs-tip{fill:var(--gold)}
+.record-svg .rs-foot{fill:var(--surface2);stroke:var(--btn-border)}
 .hidden{display:none!important}
 .confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:99}
 .c-piece{position:absolute;border-radius:2px;animation:fall linear forwards}
@@ -87,6 +115,7 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
 <body>
 <div class="app">
   <div class="header">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Switch to day mode" title="Switch to day mode">☀️</button>
     <div class="tagline">focus. build. go crazy.</div>
     <h1>LEGO<span>FOCUS</span></h1>
   </div>
@@ -134,25 +163,25 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
   <div class="record-card">
     <div class="section-title">Your Goal</div>
     <div class="record-row">
-      <svg width="76" height="76" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="26" width="70" height="47" rx="4" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="1"/>
-        <rect x="3" y="3" width="70" height="24" rx="4" fill="#242424" stroke="#444" stroke-width="1"/>
+      <svg class="record-svg" width="76" height="76" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg">
+        <rect class="rs-body" x="3" y="26" width="70" height="47" rx="4" stroke-width="1"/>
+        <rect class="rs-top" x="3" y="3" width="70" height="24" rx="4" stroke-width="1"/>
         <rect x="9" y="7" width="8" height="5" rx="2" fill="#FF2D78"/>
         <rect x="21" y="7" width="8" height="5" rx="2" fill="#FF2D78"/>
         <rect x="33" y="7" width="8" height="5" rx="2" fill="#39FF14"/>
         <rect x="45" y="7" width="8" height="5" rx="2" fill="#39FF14"/>
         <rect x="57" y="7" width="8" height="5" rx="2" fill="#FFD700"/>
-        <circle cx="36" cy="48" r="19" fill="#111" stroke="#333" stroke-width="1"/>
-        <circle cx="36" cy="48" r="15" fill="none" stroke="#2a2a2a" stroke-width="1"/>
-        <circle cx="36" cy="48" r="11" fill="none" stroke="#2a2a2a" stroke-width="1"/>
-        <circle cx="36" cy="48" r="7" fill="none" stroke="#2a2a2a" stroke-width="1"/>
-        <circle cx="36" cy="48" r="5" fill="#FF2D78"/>
-        <circle cx="36" cy="48" r="2" fill="#0D0D0D"/>
-        <line x1="61" y1="34" x2="46" y2="51" stroke="#888" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="61" cy="32" r="3.5" fill="#555"/>
-        <circle cx="45" cy="52" r="2.5" fill="#FFD700"/>
-        <circle cx="68" cy="60" r="3.5" fill="#3a3a3a" stroke="#666" stroke-width="1"/>
-        <circle cx="68" cy="68" r="3.5" fill="#3a3a3a" stroke="#666" stroke-width="1"/>
+        <circle class="rs-disc" cx="36" cy="48" r="19" stroke-width="1"/>
+        <circle class="rs-groove" cx="36" cy="48" r="15" fill="none" stroke-width="1"/>
+        <circle class="rs-groove" cx="36" cy="48" r="11" fill="none" stroke-width="1"/>
+        <circle class="rs-groove" cx="36" cy="48" r="7" fill="none" stroke-width="1"/>
+        <circle class="rs-spindle" cx="36" cy="48" r="5"/>
+        <circle class="rs-hole" cx="36" cy="48" r="2"/>
+        <line class="rs-arm" x1="61" y1="34" x2="46" y2="51" stroke-width="2" stroke-linecap="round"/>
+        <circle class="rs-knob" cx="61" cy="32" r="3.5"/>
+        <circle class="rs-tip" cx="45" cy="52" r="2.5"/>
+        <circle class="rs-foot" cx="68" cy="60" r="3.5" stroke-width="1"/>
+        <circle class="rs-foot" cx="68" cy="68" r="3.5" stroke-width="1"/>
       </svg>
       <div class="record-info">
         <h3>Lego Vinyl Record Player</h3>
@@ -178,7 +207,12 @@ body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;mi
 const MODES={work:{dur:1500,label:'Focus Session',sub:'stay locked in',stroke:'#FF2D78',txt:'▶ Start'},short:{dur:300,label:'Short Break',sub:'breathe & recharge',stroke:'#39FF14',txt:'▶ Break'},long:{dur:900,label:'Long Break',sub:'you deserve this',stroke:'#FFD700',txt:'▶ Rest'}};
 const TOTAL=20;
 const QUIPS={idle:["Let's get this bread! 🔥","Ready when you are 👑","Focus = Blocks 🧱","You got this, queen! ✨"],run:["Slay! Don't stop! 💅","In the zone 🎵","Keep. It. Up! ✨","No pausing allowed 😤"],brk:["Rest up! 💆","You earned it 🌟","Hydrate, bestie 💧","Quick reset 🔄"],earn:["Block earned! 🧱","YASSSS! 💚","That's how we build! 🏗","One closer! 🎯"],pause:["No block for pausing 😬","Come back soon! ⏸","No pausing! 😤"]};
+const THEME_KEY='legofocus-theme';
 let mode='work',timeLeft=1500,running=false,paused=false,interval=null,blocks=0,sessions=0,streak=0;
+function getTheme(){return localStorage.getItem(THEME_KEY)||'night';}
+function setTheme(theme){document.documentElement.setAttribute('data-theme',theme);localStorage.setItem(THEME_KEY,theme);const btn=document.getElementById('themeToggle');if(!btn)return;const day=theme==='day';btn.textContent=day?'🌙':'☀️';btn.title=day?'Switch to night mode':'Switch to day mode';btn.setAttribute('aria-label',btn.title);}
+function toggleTheme(){setTheme(getTheme()==='night'?'day':'night');}
+setTheme(getTheme());
 function fmt(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
 function quip(arr){document.getElementById('bubble').textContent=arr[Math.floor(Math.random()*arr.length)];}
 function updateRing(){const circ=2*Math.PI*78,pct=timeLeft/MODES[mode].dur;const fg=document.getElementById('ringFg');fg.style.strokeDashoffset=circ*(1-pct);fg.style.stroke=MODES[mode].stroke;}
